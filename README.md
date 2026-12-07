@@ -1752,8 +1752,8 @@ Un usuario cualquiera solo puede tocar dos campos de su propia ficha: **su foto*
 ## Puesta en marcha
 
 ```bash
-git clone <este-repositorio>
-cd "FERREQUIPOS DE LA COSTA/ferrequiposdelacosta"
+git clone <este-repositorio> ferrequipos-de-la-costa
+cd ferrequipos-de-la-costa
 npm install
 npm run dev            # la tienda, en localhost:5173
 npm run dev:personal   # el panel, en localhost:5174
@@ -1794,21 +1794,20 @@ Dentro de `functions/`: `npm run serve` levanta el emulador y `npm run logs` mue
 <br>
 
 ```
-FERREQUIPOS DE LA COSTA/
-└── ferrequiposdelacosta/
-    ├── src/
-    │   ├── Components/     Componentes por dominio
-    │   │   ├── ClienteDetalle/     Ficha del cliente y TODAS las cuentas
-    │   │   ├── SeguimientoClientes/ Cartera y bitácora de gestiones
-    │   │   ├── CuentaDeCobro/      Emisión y listado de cuentas
-    │   │   ├── AdminCotizaciones/  Buzón de solicitudes
-    │   │   └── VistaPdf/           Generación de PDF
-    │   ├── Views/          Una vista por pantalla del panel
-    │   ├── Store/Slices/   Estado global (carrito, cliente, cotización…)
-    │   ├── Theme/          Tema claro/oscuro y variantes de botón
-    │   └── Utils/          Formato de moneda y reglas de estado
-    ├── functions/          Cloud Functions (Node 22)
-    └── scripts/            Copia las cuentas al servidor antes de desplegar
+ferrequipos-de-la-costa/
+├── src/
+│   ├── Components/     Componentes por dominio
+│   │   ├── ClienteDetalle/     Ficha del cliente y TODAS las cuentas
+│   │   ├── SeguimientoClientes/ Cartera y bitácora de gestiones
+│   │   ├── CuentaDeCobro/      Emisión y listado de cuentas
+│   │   ├── AdminCotizaciones/  Buzón de solicitudes
+│   │   └── VistaPdf/           Generación de PDF
+│   ├── Views/          Una vista por pantalla del panel
+│   ├── Store/Slices/   Estado global (carrito, cliente, cotización…)
+│   ├── Theme/          Tema claro/oscuro y variantes de botón
+│   └── Utils/          Formato de moneda y reglas de estado
+├── functions/          Cloud Functions (Node 22)
+└── scripts/            Copia las cuentas al servidor antes de desplegar
 ```
 
 </details>
@@ -1832,7 +1831,7 @@ Algunos ejemplos de lo que queda fijado: que un abono se reparta como se mostró
 > [!TIP]
 > Dos hallazgos del camino, anotados para no repetirlos. Una prueba **pasaba sin comprobar nada** —buscaba un botón por una etiqueta que no existía, no encontraba ninguno y daba por buena la afirmación—; desde entonces, cuando se afirma que algo está bloqueado se prueba **también** el caso en que debe estar habilitado. Y varias pruebas de formularios fallaban solo al correr todas juntas: no era un error, era que se pasaban del límite de tiempo.
 
-El checklist completo está en [`TESTING.md`](ferrequiposdelacosta/TESTING.md).
+El checklist completo está en [`TESTING.md`](TESTING.md).
 
 ---
 

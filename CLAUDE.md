@@ -4,16 +4,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository layout
 
-The git repository root is `FERREQUIPOS DE LA COSTA/`, but the entire application lives in the
-`ferrequiposdelacosta/` subdirectory. **All npm and firebase commands must be run from
-`ferrequiposdelacosta/`**, not the repo root.
+The git repository root is `ferrequipos-de-la-costa/` and the application lives directly in it.
+**All npm and firebase commands are run from the repo root.** (Locally that folder sits inside a
+`FERREQUIPOS DE LA COSTA/` wrapper that is not part of the repository.)
 
-The Cloud Functions are a nested npm project at `ferrequiposdelacosta/functions/` with their own
+The Cloud Functions are a nested npm project at `functions/` with their own
 `package.json` and dependencies.
 
 ## Commands
 
-Run from `ferrequiposdelacosta/`:
+Run from the repo root:
 
 - `npm run dev` — the **tienda** dev server on `localhost:5173`; `npm run dev:personal` — the **personal** app on `localhost:5174` (both can run at once). `localhost` only: since 2026-09-28 it is no longer exposed to the LAN, so phones/tablets can't load the local build. The service worker is enabled in dev via `devOptions`.
 - `npm run build` — builds both apps to `dist/tienda` and `dist/personal`; `build:tienda` / `build:personal` build one.
@@ -21,7 +21,7 @@ Run from `ferrequiposdelacosta/`:
 - `npm run lint` — ESLint over `src` with `--max-warnings 0` (a warning fails the command). There is **no test framework** configured.
 - `firebase deploy` — deploys both hosting sites + functions. `--only hosting:tienda` (www, `dist/tienda`), `--only hosting:personal` (site `ferrequipos-personal`, `dist/personal`), `--only hosting` (both) or `--only functions` to scope. Deploying functions runs `npm run lint` inside `functions/` as a predeploy hook, so a lint error there blocks the deploy.
 
-Run from `ferrequiposdelacosta/functions/`:
+Run from `functions/`:
 
 - `npm run serve` — Functions emulator. `npm run logs` — production logs. Functions target Node 22 and use ESLint with `eslint-config-google`.
 
