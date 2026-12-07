@@ -28,7 +28,7 @@ A production application for an equipment rental company on Colombia's Caribbean
 <p align="center">
   <img src="docs/capturas/pc.png" alt="The store on a computer: search box, rental steps and equipment catalog" width="68%">
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/movil.png" alt="The store on a phone" width="22%">
+  <img src="docs/capturas/movil.png" alt="The store on a phone, light theme" width="22%">
 </p>
 
 <details>
@@ -86,8 +86,8 @@ Two apps come from one codebase, each with its own address and installation:
 You need Node.js 22 and your own Firebase project.
 
 ```bash
-git clone <this-repository> ferrequipos-de-la-costa
-cd ferrequipos-de-la-costa
+git clone https://github.com/hrking31/FerrequiposDeLaCosta.git
+cd FerrequiposDeLaCosta
 npm install
 npm run dev            # the store, at localhost:5173
 npm run dev:personal   # the staff app, at localhost:5174

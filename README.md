@@ -28,7 +28,7 @@ Aplicación en producción para una empresa de alquiler de equipos en la costa c
 <p align="center">
   <img src="docs/capturas/pc.png" alt="La tienda en un computador: buscador, pasos para alquilar y catálogo de equipos" width="68%">
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/movil.png" alt="La tienda en un celular" width="22%">
+  <img src="docs/capturas/movil.png" alt="La tienda en un celular, en tema claro" width="22%">
 </p>
 
 <details>
@@ -86,8 +86,8 @@ Son dos apps del mismo código, cada una en su dirección y con su propia instal
 Necesitas Node.js 22 y un proyecto propio de Firebase.
 
 ```bash
-git clone <este-repositorio> ferrequipos-de-la-costa
-cd ferrequipos-de-la-costa
+git clone https://github.com/hrking31/FerrequiposDeLaCosta.git
+cd FerrequiposDeLaCosta
 npm install
 npm run dev            # la tienda, en localhost:5173
 npm run dev:personal   # la app del personal, en localhost:5174
