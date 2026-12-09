@@ -10,7 +10,7 @@
 <p align="center">Alquiler de equipos de construcción</p>
 
 <p align="center">
-  <a href="https://www.ferrequiposdelacosta.com"><strong>Ver la tienda →</strong></a>
+  <a href="https://www.ferrequiposdelacosta.com"><strong>Visitar el sitio →</strong></a>
 </p>
 
 Aplicación en producción para una empresa de alquiler de equipos en la costa caribe colombiana. El cliente arma su pedido en la tienda y el personal cotiza, factura, despacha y cobra desde su propia app.
@@ -26,26 +26,30 @@ Aplicación en producción para una empresa de alquiler de equipos en la costa c
 ## Capturas
 
 <p align="center">
-  <img src="docs/capturas/pc.png" alt="La tienda en un computador: buscador, pasos para alquilar y catálogo de equipos" width="68%">
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/movil.png" alt="La tienda en un celular, en tema claro" width="22%">
+  <img src="docs/capturas/pc.png" alt="La tienda en un computador: buscador, pasos para alquilar y catálogo de equipos" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/capturas/movil.png" alt="La tienda en un celular, en tema claro" width="28%">
 </p>
 
 <details>
 <summary><b>Ver capturas de la app del personal</b></summary>
 
 <p align="center">
-  <img src="docs/capturas/menu.jpg" alt="El menú del personal, con las cifras ocultas" width="68%">
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/acceso-movil.png" alt="Inicio de sesión del personal en un celular" width="22%">
+  <img src="docs/capturas/menu.jpg" alt="El menú del personal, con las cifras ocultas" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/capturas/equipos.jpg" alt="Catálogo de equipos con la ficha de uno" width="68%">
+  <img src="docs/capturas/equipos.jpg" alt="Catálogo de equipos con la ficha de uno" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/capturas/cotizacion.jpg" alt="Una cotización nueva junto a la vista previa del documento" width="68%">
+  <img src="docs/capturas/cotizacion.jpg" alt="Una cotización nueva junto a la vista previa del documento" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/capturas/acceso-movil.png" alt="Inicio de sesión del personal en un celular" width="28%">
 </p>
 
 </details>

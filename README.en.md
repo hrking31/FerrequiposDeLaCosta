@@ -10,7 +10,7 @@
 <p align="center">Construction equipment rental</p>
 
 <p align="center">
-  <a href="https://www.ferrequiposdelacosta.com"><strong>Visit the store →</strong></a>
+  <a href="https://www.ferrequiposdelacosta.com"><strong>Visit the site →</strong></a>
 </p>
 
 A production application for an equipment rental company on Colombia's Caribbean coast. Customers build their request in the store, and staff quote, invoice, dispatch and collect from their own app. The interface is in Spanish.
@@ -26,26 +26,30 @@ A production application for an equipment rental company on Colombia's Caribbean
 ## Screenshots
 
 <p align="center">
-  <img src="docs/capturas/pc.png" alt="The store on a computer: search box, rental steps and equipment catalog" width="68%">
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/movil.png" alt="The store on a phone, light theme" width="22%">
+  <img src="docs/capturas/pc.png" alt="The store on a computer: search box, rental steps and equipment catalog" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/capturas/movil.png" alt="The store on a phone, light theme" width="28%">
 </p>
 
 <details>
 <summary><b>See screenshots of the staff app</b></summary>
 
 <p align="center">
-  <img src="docs/capturas/menu.jpg" alt="Staff menu, with figures hidden" width="68%">
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/acceso-movil.png" alt="Staff sign-in on a phone" width="22%">
+  <img src="docs/capturas/menu.jpg" alt="Staff menu, with figures hidden" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/capturas/equipos.jpg" alt="Equipment catalog showing one record" width="68%">
+  <img src="docs/capturas/equipos.jpg" alt="Equipment catalog showing one record" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/capturas/cotizacion.jpg" alt="A new quote next to the document preview" width="68%">
+  <img src="docs/capturas/cotizacion.jpg" alt="A new quote next to the document preview" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/capturas/acceso-movil.png" alt="Staff sign-in on a phone" width="28%">
 </p>
 
 </details>
