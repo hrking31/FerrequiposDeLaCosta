@@ -36,7 +36,7 @@ import { useDispatch } from "react-redux";
 import Brightness4 from "@mui/icons-material/Brightness4";
 import Brightness7 from "@mui/icons-material/Brightness7";
 import { useColorMode } from "../../Theme/useColorMode";
-import LoadingLogo from "../../Components/LoadingLogo/LoadingLogo.jsx";
+import CardsEsqueleto from "../CardsEsqueleto/CardsEsqueleto.jsx";
 import { abrirWhatsapp, TELEFONO_EMPRESA } from "../../Utils/whatsapp";
 import Place from "@mui/icons-material/Place";
 import PasosAlquiler from "../ComoAlquilar/PasosAlquiler";
@@ -541,7 +541,11 @@ export default function MobileDrawerLayout() {
           )}
 
           {loading ? (
-            <LoadingLogo text="Cargando Equipos..." />
+            <Box sx={{ p: { xs: 1, sm: 2 }, mt: 1 }}>
+              <Grid container spacing={1}>
+                <CardsEsqueleto />
+              </Grid>
+            </Box>
           ) : (
             <CardsEquipos />
           )}

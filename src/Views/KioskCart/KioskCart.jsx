@@ -43,6 +43,7 @@ import AppSnackbar from "../../Components/AppSnackbar/AppSnackbar";
 import LoadingLogo from "../../Components/LoadingLogo/LoadingLogo";
 import KioskGracias from "../../Components/KioskGracias/KioskGracias";
 import { miniaturaDe } from "../../Components/CatalogoEquipos/catalogoEquipos";
+import FotoEntera from "../../Components/FotoEntera/FotoEntera";
 
 export default function KioskCart() {
   // reCAPTCHA se enciende ACÁ, al entrar al carrito, y no al abrir la app: es
@@ -205,7 +206,7 @@ export default function KioskCart() {
     );
   }
 
-  if (loading) return <LoadingLogo text="Enviando solicitud..." />;
+  if (loading) return <LoadingLogo variante="camion" text="Enviando solicitud..." />;
 
   return (
     <Box
@@ -388,12 +389,12 @@ export default function KioskCart() {
                     />
                   )}
 
-                  <img
+                  <FotoEntera
                     src={miniaturaDe(item.images[0])}
-                    style={{
+                    sx={{
+                      flexShrink: 0,
                       width: isSmallScreen ? "100px" : "120px",
                       height: isSmallScreen ? "100px" : "120px",
-                      objectFit: "cover",
                     }}
                   />
                 </Box>

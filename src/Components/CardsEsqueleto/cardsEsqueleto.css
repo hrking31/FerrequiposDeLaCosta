@@ -1,0 +1,54 @@
+/* ---------- tarjetas fantasma del catálogo (CardsEsqueleto) ---------- */
+.ll-esq-foto,
+.ll-esq-linea {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ff-texto-suave) 16%, transparent);
+}
+.ll-esq-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ll-esq-logo {
+  position: relative;
+  z-index: 1;
+  width: 28%;
+  max-width: 110px;
+  height: auto;
+  animation: ll-latir 1.8s ease-in-out infinite;
+}
+.ll-esq-linea {
+  height: 14px;
+  width: 62%;
+  border-radius: 7px;
+}
+.ll-esq-foto::after,
+.ll-esq-linea::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--ff-acento) 40%, transparent) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: ll-brillo 1.5s infinite;
+}
+@keyframes ll-brillo { to { transform: translateX(100%); } }
+
+@keyframes ll-latir {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* Respeta a quien pidió menos movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  .ll-esq-foto::after,
+  .ll-esq-linea::after,
+  .ll-esq-logo {
+    animation: none;
+  }
+}

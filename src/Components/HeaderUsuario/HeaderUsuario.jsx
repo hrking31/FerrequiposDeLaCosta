@@ -37,7 +37,7 @@ import LogoCarne from "./LogoCarne";
 import PuertaCarne from "../PuertaCarne/PuertaCarne";
 import Despedida from "../PuertaCarne/Despedida";
 
-export default function HeaderUsuario({ name, photoURL, role, genero, vista, cotId, icono, descripcion, compacto, conLogo, acciones, sinIrAlMenu, conSalida }) {
+export default function HeaderUsuario({ name, photoURL, role, genero, vista, cotId, icono, descripcion, compacto, conLogo, acciones, accionCompacta, sinIrAlMenu, conSalida }) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -321,7 +321,8 @@ export default function HeaderUsuario({ name, photoURL, role, genero, vista, cot
               por encima del círculo decorativo del fondo, que si no se le
               monta encima y se come el toque. */}
           {conLogo && (
-            <Box sx={{ ml: "auto", flexShrink: 0, zIndex: 1, display: "flex" }}>
+            <Box sx={{ ml: "auto", flexShrink: 0, zIndex: 1, display: "flex", alignItems: "center", gap: 0.5 }}>
+              {accionCompacta}
               {carne(44)}
             </Box>
           )}
@@ -668,6 +669,8 @@ HeaderUsuario.propTypes = {
   conLogo: PropTypes.bool,
   // Solo en computador: los botones propios de la vista, junto al logo.
   acciones: PropTypes.node,
+  // En celular no caben las `acciones`: esto va junto al carné.
+  accionCompacta: PropTypes.node,
   // Solo en computador: saca el botón "Ir al menú" de al lado del logo.
   sinIrAlMenu: PropTypes.bool,
   // Solo en el menú: el carné es la salida ("Terminar turno").

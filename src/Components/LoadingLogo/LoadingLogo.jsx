@@ -1,6 +1,7 @@
 import { Box, Typography, useTheme } from "@mui/material";
 import PropTypes from "prop-types";
 import svgDelLogo from "../../assets/LogoFerrequipos.svg?raw";
+import { Camion } from "../Camion/Camion.jsx";
 import "./loadingLogo.css";
 
 // EL LOGO QUE SE ARMA SOLO (pedido del dueño, 2026-11-06): la "C" azul se
@@ -12,7 +13,8 @@ const [trazoC, trazoF] = [
   ...svgDelLogo.matchAll(/<path fill="([^"]+)"[^>]*?\sd="([^"]+)"/g),
 ].map(([, color, d]) => ({ color, d }));
 
-const LoadingLogo = ({ height = "90vh", text = "Cargando..." }) => {
+// `variante="camion"`: al enviar la solicitud, en lugar del logo pasa el camión.
+const LoadingLogo = ({ height = "90vh", text = "Cargando...", variante }) => {
   const theme = useTheme();
   const isDarkMode = theme.palette.mode === "dark";
 
@@ -29,14 +31,23 @@ const LoadingLogo = ({ height = "90vh", text = "Cargando..." }) => {
         userSelect: "none",
       }}
     >
-      <Box className="logo-container-industrial">
-        <svg className="logo-armandose" viewBox={vistaDelLogo} role="img" aria-label="Ferrequipos Logo">
-          {/* pathLength="1": el contorno mide 1 sin importar su largo real,
-              así el dibujo se anima de 1 a 0 (ver .logo-c). */}
-          <path className="logo-c" pathLength="1" fill={trazoC.color} fillRule="evenodd" d={trazoC.d} />
-          <path className="logo-f" fill={trazoF.color} fillRule="evenodd" d={trazoF.d} />
-        </svg>
-      </Box>
+      {variante === "camion" ? (
+        <Box className="camion-escena" aria-hidden="true">
+          <Box className="camion-andando">
+            <Camion size={120} color="var(--ff-acento)" />
+          </Box>
+          <Box className="camion-ruta" />
+        </Box>
+      ) : (
+        <Box className="logo-container-industrial">
+          <svg className="logo-armandose" viewBox={vistaDelLogo} role="img" aria-label="Ferrequipos Logo">
+            {/* pathLength="1": el contorno mide 1 sin importar su largo real,
+                así el dibujo se anima de 1 a 0 (ver .logo-c). */}
+            <path className="logo-c" pathLength="1" fill={trazoC.color} fillRule="evenodd" d={trazoC.d} />
+            <path className="logo-f" fill={trazoF.color} fillRule="evenodd" d={trazoF.d} />
+          </svg>
+        </Box>
+      )}
 
       <Typography
         variant="h5"
@@ -57,6 +68,7 @@ const LoadingLogo = ({ height = "90vh", text = "Cargando..." }) => {
 LoadingLogo.propTypes = {
   height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   text: PropTypes.string,
+  variante: PropTypes.oneOf(["camion"]),
 };
 
 export default LoadingLogo;

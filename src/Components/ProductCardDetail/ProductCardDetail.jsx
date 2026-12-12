@@ -5,7 +5,7 @@ import {
   Button,
   TextField,
   Stack,
-  Chip,
+  ButtonBase,
   Dialog,
   DialogTitle,
   DialogContent,
@@ -13,6 +13,7 @@ import {
   useTheme,
   useMediaQuery,
 } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import Add from "@mui/icons-material/Add";
 import Remove from "@mui/icons-material/Remove";
 import PropTypes from "prop-types";
@@ -23,11 +24,13 @@ import DatosClienteModal from "../DatosClienteModal/DatosClienteModal.jsx";
 import useSnackbar from "../../Hooks/useSnackbar";
 import AppSnackbar from "../AppSnackbar/AppSnackbar";
 
-export default function ProductCardDetail({ product }) {
+export default function ProductCardDetail({ product, alineacion = "center" }) {
   const dispatch = useDispatch();
   const cliente = useSelector((state) => state.cliente);
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
+  // `alineacion`: en computador el texto va a la izquierda (como el título); en
+  // celular y tableta, centrado. Días y cantidad van siempre centrados.
 
   const [quantity, setQuantity] = useState(1);
   const [days, setDays] = useState(1);
@@ -164,48 +167,101 @@ export default function ProductCardDetail({ product }) {
 
   if (!product) return null;
 
+  // Etiquetas pequeñas en mayúsculas (estilo escaparate).
+  const etiqueta = {
+    mb: 0.75,
+    fontSize: "0.78rem",
+    letterSpacing: "0.08em",
+    textTransform: "uppercase",
+    color: theme.palette.text.secondary,
+  };
+
   return (
     <Box sx={{ p: 2 }}>
       {product.variantes && product.variantes.length > 0 && (
-        <Box sx={{ mb: 4, textAlign: "center" }}>
-          <Typography variant="body2" sx={{ mb: 1 }}>
+        <Box sx={{ mb: 4, textAlign: alineacion }}>
+          <Typography variant="body2" sx={etiqueta}>
             {product.varianteNombre || "Variante"}
           </Typography>
 
-          <Stack
-            direction="row"
-            spacing={1}
-            justifyContent="center"
-            flexWrap="wrap"
-            useFlexGap
-          >
-            {product.variantes.map((variante) => (
-              <Chip
-                key={variante}
-                label={variante}
-                clickable
-                onClick={() => setVarianteSeleccionada(variante)}
-                variant={
-                  varianteSeleccionada === variante ? "filled" : "outlined"
-                }
-                sx={varianteSeleccionada === variante ? theme.chipVarianteElegida : undefined}
-              />
-            ))}
-          </Stack>
+          {/* Tarjetas de selección (estilo escaparate). */}
+          <Box sx={{ display: "grid", gap: 1, textAlign: "left" }}>
+            {product.variantes.map((variante) => {
+              const elegida = varianteSeleccionada === variante;
+              const acento = theme.palette.custom.accent;
+              return (
+                <ButtonBase
+                  key={variante}
+                  onClick={() => setVarianteSeleccionada(variante)}
+                  aria-pressed={elegida}
+                  sx={{
+                    justifyContent: "flex-start",
+                    gap: 1.5,
+                    px: 2,
+                    py: 1.25,
+                    borderRadius: "14px",
+                    fontFamily: "inherit",
+                    fontSize: "0.95rem",
+                    color: theme.palette.text.primary,
+                    border: `1.5px solid ${elegida ? acento : theme.palette.divider}`,
+                    boxShadow: elegida ? `0 0 0 3px ${alpha(acento, 0.22)}` : "none",
+                    transition: "border-color 0.2s, box-shadow 0.2s",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      flex: "0 0 auto",
+                      width: 18,
+                      height: 18,
+                      borderRadius: "50%",
+                      border: `2px solid ${elegida ? acento : theme.palette.divider}`,
+                      display: "grid",
+                      placeItems: "center",
+                      "&::after": elegida
+                        ? {
+                            content: '""',
+                            width: 8,
+                            height: 8,
+                            borderRadius: "50%",
+                            backgroundColor: acento,
+                          }
+                        : {},
+                    }}
+                  />
+                  <Box component="span" sx={{ overflowWrap: "anywhere" }}>
+                    {variante}
+                  </Box>
+                </ButtonBase>
+              );
+            })}
+          </Box>
         </Box>
       )}
 
       {product.textoExtra && product.textoExtra.trim() !== "" && (
-        <Box sx={{ mb: 4, textAlign: "center" }}>
+        <Box
+          sx={{
+            mb: 4,
+            textAlign: alineacion,
+            p: 1.25,
+            border: `1px dashed ${theme.palette.divider}`,
+            borderRadius: 3,
+          }}
+        >
           <Typography variant="body2" color="text.secondary">
             {product.textoExtra}
           </Typography>
         </Box>
       )}
 
-      <Stack direction="row" spacing={4} sx={{ mb: 4 }} justifyContent="center">
+      <Stack
+        direction="row"
+        spacing={4}
+        sx={{ mb: 5 }}
+        justifyContent="center"
+      >
         <Box display="flex" flexDirection="column" alignItems="center">
-          <Typography variant="body2" sx={{ mb: 1 }}>
+          <Typography variant="body2" sx={{ ...etiqueta, width: "100%", textAlign: "center" }}>
             Días
           </Typography>
 
@@ -228,7 +284,7 @@ export default function ProductCardDetail({ product }) {
         </Box>
 
         <Box display="flex" flexDirection="column" alignItems="center">
-          <Typography variant="body2" sx={{ mb: 1 }}>
+          <Typography variant="body2" sx={{ ...etiqueta, width: "100%", textAlign: "center" }}>
             Cantidad
           </Typography>
 
@@ -251,10 +307,36 @@ export default function ProductCardDetail({ product }) {
         </Box>
       </Stack>
 
-      <Box sx={{ textAlign: "center", pb: 2 }}>
+      {/* Resumen de lo elegido, en una línea, justo sobre el botón. */}
+      <Typography
+        variant="body2"
+        sx={{ mt: 1, mb: 2.5, textAlign: alineacion, color: theme.palette.text.secondary }}
+      >
+        <b style={{ color: theme.palette.text.primary }}>
+          {days} {days === 1 ? "día" : "días"}
+        </b>
+        {" · "}
+        <b style={{ color: theme.palette.text.primary }}>
+          {quantity} {quantity === 1 ? "unidad" : "unidades"}
+        </b>
+        {varianteSeleccionada && (
+          <>
+            {" · "}
+            <b style={{ color: theme.palette.text.primary }}>{varianteSeleccionada}</b>
+          </>
+        )}
+      </Typography>
+
+      <Box sx={{ textAlign: alineacion, pb: 2 }}>
         <>
-          <Button variant="contained" color="success" onClick={handleAgregarAlCarrito}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Button
+            fullWidth
+            variant="contained"
+            color="success"
+            sx={{ borderRadius: "14px", py: 1 }}
+            onClick={handleAgregarAlCarrito}
+          >
+            <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 1 }}>
               <Typography variant="button">Agregar al</Typography>
               <Camion
                 size={isXs ? 28 : 38}
@@ -307,4 +389,5 @@ export default function ProductCardDetail({ product }) {
 
 ProductCardDetail.propTypes = {
   product: PropTypes.object,
+  alineacion: PropTypes.oneOf(["left", "center"]),
 };

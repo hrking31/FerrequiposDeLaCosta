@@ -29,9 +29,9 @@ export const llenarRecuadro = (lineas) => ({
   },
 });
 
-// Dónde va la foto en su tarjeta: siempre con su proporción de 4 a 3. Estirada
+// Dónde va la foto en su tarjeta: siempre con su proporción de 1 a 1. Estirada
 // al alto de la fila quedaba ancha y baja (pedido del dueño, 2026-10-26).
-export const lugarDeLaFoto = { position: "relative", aspectRatio: "4 / 3" };
+export const lugarDeLaFoto = { position: "relative", aspectRatio: "1 / 1" };
 
 // El alto de la franja del organizador (◀ 🗑 ▶) bajo cada foto, igual en la
 // tarjeta de muestra para que todas midan lo mismo.

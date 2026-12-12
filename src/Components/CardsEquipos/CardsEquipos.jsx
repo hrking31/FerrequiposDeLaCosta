@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import { Grid, Box, Typography } from "@mui/material";
 import CardEquipos from "../CardEquipos/CardEquipos.jsx";
-import LoadingLogo from "../LoadingLogo/LoadingLogo.jsx";
+import CardsEsqueleto from "../CardsEsqueleto/CardsEsqueleto.jsx";
 import { buscarEnCatalogo, miniaturaDe } from "../CatalogoEquipos/catalogoEquipos";
 
 export default function CardsEquipos() {
@@ -21,7 +21,7 @@ export default function CardsEquipos() {
       
       <Grid container spacing={1}>
         {loading ? (
-          <LoadingLogo />
+          <CardsEsqueleto />
         ) : (
           equiposToDisplay &&
           equiposToDisplay.map((equipo, index) => {

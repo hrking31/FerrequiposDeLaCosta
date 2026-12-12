@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import { Box, Stack, Typography } from "@mui/material";
 import { ALTO_FRANJA, lugarDeLaFoto } from "./piezasFormulario";
 
-// UNA FOTO DEL EQUIPO EN SU TARJETA: la foto, siempre de 4 a 3. Sobre ella, lo
+// UNA FOTO DEL EQUIPO EN SU TARJETA: la foto, siempre de 1 a 1. Sobre ella, lo
 // que ponga cada pantalla:
 // - `etiquetas`, arriba a la izquierda (PORTADA, NUEVA);
 // - abajo a la derecha, su `miniatura` (pedido del dueño, 2026-10-29), para
@@ -24,7 +24,7 @@ export default function TarjetaFoto({ url, alt, miniatura, etiquetas, barra }) {
           borderColor: "divider",
         }}
       >
-        <Box sx={lugarDeLaFoto}>
+        <Box sx={{ ...lugarDeLaFoto, bgcolor: "common.white" }}>
           <Box
             component="img"
             src={url}
@@ -35,7 +35,7 @@ export default function TarjetaFoto({ url, alt, miniatura, etiquetas, barra }) {
               display: "block",
               width: "100%",
               height: "100%",
-              objectFit: "cover",
+              objectFit: "contain",
             }}
           />
           {etiquetas && (
@@ -54,8 +54,9 @@ export default function TarjetaFoto({ url, alt, miniatura, etiquetas, barra }) {
                 right: 6,
                 bottom: 6,
                 width: "30%",
-                aspectRatio: "4 / 3",
-                objectFit: "cover",
+                aspectRatio: "1 / 1",
+                bgcolor: "common.white",
+                objectFit: "contain",
                 display: "block",
                 borderRadius: 1,
                 border: "2px solid",

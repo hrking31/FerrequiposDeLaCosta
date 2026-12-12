@@ -3,12 +3,17 @@ import { useSelector } from "react-redux";
 import { Box, useTheme, useMediaQuery } from "@mui/material";
 import { Link } from "react-router-dom";
 import LogoHorizontal from "../../assets/LogoFerrequiposHorizontal.svg";
+import FotoEntera from "../FotoEntera/FotoEntera";
 import intercalarMarca from "../../Utils/intercalarMarca.js";
+import LogoAnimado from "./LogoAnimado.jsx";
 
 export default function EquipoImageCarousel() {
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
   const isSm = useMediaQuery("(max-width:915px)");
+  // En celular y tableta (también las anchas, que son táctiles) el carrusel es
+  // una banda baja con una foto a la vez; en computador, una caja cuadrada.
+  const comoAntes = useMediaQuery("(max-width:915px), (pointer: coarse)");
   const equipos = useSelector((state) => state.equipos.equipos || []);
 
   const images = equipos
@@ -18,9 +23,12 @@ export default function EquipoImageCarousel() {
       equipoId: equipo.id,
     }));
 
-  // Cada tres fotos, el logo horizontal "para fondo claro" (pedido del dueño,
-  // 2026-11-06): el carrusel muestra todo sobre blanco. Ver intercalarMarca.
-  const diapos = intercalarMarca(images);
+  // Cada tres fotos entra el logo animado, una vez con el nombre y la
+  // siguiente solo las iniciales. Ver intercalarMarca.
+  let marcas = 0;
+  const diapos = intercalarMarca(images).map((d) =>
+    d.marca ? { ...d, solo: marcas++ % 2 === 1 } : d,
+  );
   const extendedImages = [...diapos, diapos[0]];
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -28,16 +36,18 @@ export default function EquipoImageCarousel() {
 
   const containerRef = useRef();
 
+  // El logo se queda un poco más, para que la animación se vea completa.
+  const esMarca = Boolean(extendedImages[currentIndex]?.marca);
   useEffect(() => {
     if (extendedImages.length <= 1) return;
 
-    const interval = setInterval(() => {
+    const reloj = setTimeout(() => {
       setCurrentIndex((prevIndex) => prevIndex + 1);
       setIsTransitioning(true);
-    }, 3000);
+    }, esMarca ? 4000 : 3000);
 
-    return () => clearInterval(interval);
-  }, [extendedImages.length]);
+    return () => clearTimeout(reloj);
+  }, [currentIndex, esMarca, extendedImages.length]);
 
   useEffect(() => {
     if (currentIndex === extendedImages.length - 1) {
@@ -55,19 +65,23 @@ export default function EquipoImageCarousel() {
   if (images.length === 0) return null;
 
   const flexDirection = isXs || isSm ? "row" : "column";
+  const enFila = flexDirection === "row";
 
   return (
     <Box
       sx={{
         width: "100%",
-        maxWidth: { xs: "100%", sm: "100vw", md: "100vw", lg: "50vw" },
-        height: {
-          xs: "40vw",
-          sm: "30vw",
-          md: "25vw",
-          lg: "20vw",
-        },
-        maxHeight: { xs: 200, sm: 250, md: 300, lg: 350 },
+        ...(comoAntes
+          ? {
+              maxWidth: { xs: "100%", sm: "100vw", md: "100vw", lg: "50vw" },
+              height: { xs: "40vw", sm: "30vw", md: "25vw", lg: "20vw" },
+              maxHeight: { xs: 200, sm: 250, md: 300, lg: 350 },
+            }
+          : // Computador: caja cuadrada (1:1) de todo el ancho de la barra.
+            { aspectRatio: "1 / 1" }),
+        // Al deslizar puede quedar una rendija de un píxel entre dos fotos:
+        // en blanco no se nota.
+        backgroundColor: theme.palette.common.white,
         overflow: "hidden",
         mx: "auto",
         position: "relative",
@@ -78,11 +92,14 @@ export default function EquipoImageCarousel() {
         sx={{
           display: "flex",
           flexDirection: flexDirection,
-          transform:
-            flexDirection === "row"
-              ? `translateX(-${currentIndex * 100}%)`
-              : `translateY(-${currentIndex * 100}%)`,
+          transform: enFila
+            ? `translateX(-${currentIndex * 100}%)`
+            : `translateY(-${currentIndex * 100}%)`,
           transition: isTransitioning ? "transform 0.5s ease-in-out" : "none",
+          // Fuera del flujo: las diapositivas no deben agrandar la columna.
+          position: "absolute",
+          top: 0,
+          left: 0,
           height: "100%",
           width: "100%",
         }}
@@ -95,18 +112,14 @@ export default function EquipoImageCarousel() {
               sx={{
                 flex: "0 0 100%",
                 height: "100%",
-                display: "grid",
-                placeItems: "center",
+                position: "relative",
                 // Blanco fijo, como las fotos.
                 backgroundColor: theme.palette.common.white,
-                p: theme.spacing(1),
               }}
             >
-              <Box
-                component="img"
-                src={LogoHorizontal}
-                alt="Ferrequipos"
-                sx={{ maxWidth: "80%", maxHeight: "70%", width: "auto", height: "auto", display: "block" }}
+              <LogoAnimado
+                solo={img.solo}
+                activo={i === currentIndex}
               />
             </Box>
           ) : (
@@ -115,20 +128,15 @@ export default function EquipoImageCarousel() {
               to={`/detail/${img.equipoId}`}
               style={{ flex: "0 0 100%", height: "100%" }}
             >
-              <Box
-                component="img"
+              <FotoEntera
                 src={img.url}
                 alt={`Equipo ${img.equipoId}`}
-                sx={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "contain",
-                  display: "block",
-                  // Blanco fijo en ambos modos, a propósito: "superficie de
-                  // producto" (ver CardEquipos), no una superficie de la UI.
-                  backgroundColor: theme.palette.common.white,
-                  p: theme.spacing(1),
+                // Si la foto no carga, se muestra el logo en su lugar.
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = LogoHorizontal;
                 }}
+                sx={{ width: "100%", height: "100%", boxSizing: "border-box", p: comoAntes ? 1 : 0 }}
               />
             </Link>
           ),

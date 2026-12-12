@@ -2,13 +2,13 @@ import { Link } from "react-router-dom";
 import {
   Card,
   CardActionArea,
-  CardMedia,
   Grid,
   Typography,
   Box,
   useTheme,
 } from "@mui/material";
 import PropTypes from "prop-types";
+import FotoEntera from "../FotoEntera/FotoEntera";
 
 export default function CardEquipos({ name, url, id }) {
   const theme = useTheme();
@@ -20,25 +20,16 @@ export default function CardEquipos({ name, url, id }) {
           sx={{
             display: "flex",
             flexDirection: "column",
-            height: { xs: 235, sm: 330, md: 470 },
             ...theme.tarjetaDeCatalogo,
           }}
         >
           <CardActionArea sx={{ flexDirection: "column" }}>
-            <CardMedia
-              component="img"
+            {/* Caja cuadrada (1:1) en cualquier pantalla; la foto entera,
+                de cualquier forma, sobre blanco. */}
+            <FotoEntera
               src={url}
               alt={name}
-              sx={{
-                display: "flex",
-                height: { xs: 180, sm: 280, md: 400 },
-                objectFit: "contain",
-                // Blanco fijo en ambos modos, a propósito: las fotos de los
-                // equipos vienen recortadas sobre fondo blanco, así que esta
-                // es una "superficie de producto", no una superficie de la UI.
-                backgroundColor: theme.palette.common.white,
-                justifyContent: "flex-start",
-              }}
+              sx={{ width: "100%", aspectRatio: "1 / 1" }}
             />
             <Box
               py={1}

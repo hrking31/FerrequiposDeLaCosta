@@ -48,7 +48,10 @@ export const WhatsAppButton = () => {
   );
 };
 
-export default function ButtonContacto({ width }) {
+// `enLinea`: en celular y tableta, «Llama ahora» y «Cotiza con nosotros» van en
+// una sola línea con su ancho natural; si no caben juntos, pasan uno debajo del
+// otro, centrados.
+export default function ButtonContacto({ width, justify = "center", enLinea = false }) {
   const isMobile = useMediaQuery("(max-width:915px)");
   const bounce = isMobile
     ? keyframes`
@@ -77,18 +80,24 @@ export default function ButtonContacto({ width }) {
       sx={{
         display: "flex",
         flexWrap: "wrap",
-        justifyContent: "center",
+        justifyContent: justify,
         gap: 2,
       }}
     >
-      <Box>
+      <Box
+        sx={
+          enLinea && isMobile
+            ? { display: "flex", flexWrap: "wrap", justifyContent: "center" }
+            : undefined
+        }
+      >
         {isMobile && (
           <ActionButton
             variant="contained"
             startIcon={<LocalPhone />}
             href="tel:+573116576633"
             sx={{
-              width,
+              width: enLinea ? "auto" : width,
               backgroundColor: (theme) => theme.palette.custom.call.main,
               "&:hover": {
                 backgroundColor: (theme) => theme.palette.custom.call.dark,
@@ -107,7 +116,7 @@ export default function ButtonContacto({ width }) {
             "&:hover": {
               backgroundColor: (theme) => theme.palette.custom.whatsapp.dark,
             },
-            width,
+            width: enLinea && isMobile ? "auto" : width,
             animation: `${bounce} 2s infinite`,
           }}
         >
@@ -120,4 +129,6 @@ export default function ButtonContacto({ width }) {
 
 ButtonContacto.propTypes = {
   width: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.object]),
+  justify: PropTypes.string,
+  enLinea: PropTypes.bool,
 };
