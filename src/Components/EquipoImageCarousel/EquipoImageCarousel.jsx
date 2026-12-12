@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { Box, useTheme, useMediaQuery } from "@mui/material";
 import { Link } from "react-router-dom";
@@ -33,8 +33,6 @@ export default function EquipoImageCarousel() {
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(true);
-
-  const containerRef = useRef();
 
   // El logo se queda un poco más, para que la animación se vea completa.
   const esMarca = Boolean(extendedImages[currentIndex]?.marca);
@@ -88,7 +86,6 @@ export default function EquipoImageCarousel() {
       }}
     >
       <Box
-        ref={containerRef}
         sx={{
           display: "flex",
           flexDirection: flexDirection,

@@ -34,7 +34,32 @@ const LoadingLogo = ({ height = "90vh", text = "Cargando...", variante }) => {
       {variante === "camion" ? (
         <Box className="camion-escena" aria-hidden="true">
           <Box className="camion-andando">
-            <Camion size={120} color="var(--ff-acento)" />
+            <Camion size={130} color="var(--ff-acento)" />
+            {/* Sobre el camión, en sus mismas medidas: el logo en la caja, el
+                humo y los rines que giran dentro de las llantas (centros 256 y
+                768). */}
+            <svg className="camion-detalles" viewBox="0 0 1024 1024">
+              <circle className="camion-humo" cx="40" cy="640" r="26" />
+              <circle className="camion-humo camion-humo-2" cx="40" cy="640" r="26" />
+              {/* El logo sin fondo y con sus colores; de noche, los tonos de su
+                  versión para fondo oscuro. */}
+              <svg x="196" y="298" width="376" height="300" viewBox={vistaDelLogo}>
+                <path fill={isDarkMode ? "#5B6FE0" : trazoC.color} fillRule="evenodd" d={trazoC.d} />
+                <path fill={isDarkMode ? "#E5394A" : trazoF.color} fillRule="evenodd" d={trazoF.d} />
+              </svg>
+              {[256, 768].map((cx) => (
+                <g key={cx} className="camion-rueda">
+                  <circle cx={cx} cy="704" r="12" fill="var(--ff-acento)" />
+                  <path
+                    d={`M${cx} 656v96M${cx - 48} 704h96M${cx - 34} 670l68 68M${cx + 34} 670l-68 68`}
+                    stroke="var(--ff-acento)"
+                    strokeWidth="9"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                </g>
+              ))}
+            </svg>
           </Box>
           <Box className="camion-ruta" />
         </Box>

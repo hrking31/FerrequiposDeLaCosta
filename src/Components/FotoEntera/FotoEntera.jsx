@@ -1,4 +1,3 @@
-import { forwardRef } from "react";
 import { Box } from "@mui/material";
 import PropTypes from "prop-types";
 
@@ -8,13 +7,9 @@ import PropTypes from "prop-types";
 // La caja toma su forma de `sx` (ancho, alto o `aspectRatio`); la foto llena la
 // caja y el resto de props (onClick, etc.) van a la caja. `onError` se aplica a
 // la foto.
-const FotoEntera = forwardRef(function FotoEntera(
-  { src, alt = "", onError, sx, ...resto },
-  ref,
-) {
+export default function FotoEntera({ src, alt = "", onError, sx, ...resto }) {
   return (
     <Box
-      ref={ref}
       {...resto}
       sx={{
         overflow: "hidden",
@@ -32,7 +27,7 @@ const FotoEntera = forwardRef(function FotoEntera(
       />
     </Box>
   );
-});
+}
 
 FotoEntera.propTypes = {
   src: PropTypes.string,
@@ -40,5 +35,3 @@ FotoEntera.propTypes = {
   onError: PropTypes.func,
   sx: PropTypes.object,
 };
-
-export default FotoEntera;

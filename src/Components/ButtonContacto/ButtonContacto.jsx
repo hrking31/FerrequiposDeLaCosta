@@ -51,7 +51,7 @@ export const WhatsAppButton = () => {
 // `enLinea`: en celular y tableta, «Llama ahora» y «Cotiza con nosotros» van en
 // una sola línea con su ancho natural; si no caben juntos, pasan uno debajo del
 // otro, centrados.
-export default function ButtonContacto({ width, justify = "center", enLinea = false }) {
+export default function ButtonContacto({ width, enLinea = false }) {
   const isMobile = useMediaQuery("(max-width:915px)");
   const bounce = isMobile
     ? keyframes`
@@ -80,7 +80,7 @@ export default function ButtonContacto({ width, justify = "center", enLinea = fa
       sx={{
         display: "flex",
         flexWrap: "wrap",
-        justifyContent: justify,
+        justifyContent: "center",
         gap: 2,
       }}
     >
@@ -129,6 +129,5 @@ export default function ButtonContacto({ width, justify = "center", enLinea = fa
 
 ButtonContacto.propTypes = {
   width: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.object]),
-  justify: PropTypes.string,
   enLinea: PropTypes.bool,
 };
