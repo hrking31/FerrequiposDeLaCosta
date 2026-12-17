@@ -198,7 +198,7 @@ export default function VistaUsuarios() {
     ? "Nuevo usuario"
     : editar
       ? cambios > 0
-        ? `${nombre} · ${cambios} ${cambios === 1 ? "recuadro" : "recuadros"} con cambios sin guardar`
+        ? `${nombre} · ${cambios} ${cambios === 1 ? "cambio" : "cambios"}`
         : `Editando a ${nombre}`
       : usuario
         ? nombre

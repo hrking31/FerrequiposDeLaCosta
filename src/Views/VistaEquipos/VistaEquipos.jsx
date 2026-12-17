@@ -153,7 +153,7 @@ const VistaEquipos = ({ editando = false, creando = false }) => {
     ? "Agrega un equipo nuevo al catálogo"
     : editar
       ? cambios > 0
-        ? `${equipo.name} · ${cambios} ${cambios === 1 ? "recuadro" : "recuadros"} con cambios sin guardar`
+        ? `${equipo.name} · ${cambios} ${cambios === 1 ? "cambio" : "cambios"}`
         : `Editando ${equipo.name}`
       : equipo
         ? equipo.name
