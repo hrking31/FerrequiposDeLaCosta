@@ -12,7 +12,7 @@ import FotoEntera from "../FotoEntera/FotoEntera";
 // casi rectas, la foto cuadrada y redondeada adentro, y solo el nombre debajo
 // (la app no maneja precios ni otros datos). Fila que se desliza, con flechas
 // grises a los lados cuando no caben todas.
-export default function EquiposSimilares({ equipos }) {
+export default function EquiposSimilares({ equipos, rutaBase = "/detail" }) {
   const theme = useTheme();
   const filaRef = useRef(null);
   const [flechas, setFlechas] = useState({ izq: false, der: false });
@@ -106,7 +106,7 @@ export default function EquiposSimilares({ equipos }) {
               <Box
                 key={equipo.id}
                 component={Link}
-                to={`/detail/${equipo.id}`}
+                to={`${rutaBase}/${equipo.id}`}
                 aria-label={nombre}
                 sx={{
                   display: "block",
@@ -163,6 +163,8 @@ export default function EquiposSimilares({ equipos }) {
 }
 
 EquiposSimilares.propTypes = {
+  // Adónde lleva cada tarjeta: "/detail" en la tienda, "/kioskdetail" en el kiosco.
+  rutaBase: PropTypes.string,
   equipos: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string.isRequired,

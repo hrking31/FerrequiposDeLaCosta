@@ -51,7 +51,7 @@ export default function Detail() {
     }
   }, [error, showSnackbar]);
 
-  if (loading || !equipo) return <LoadingLogo variante="intercambio" text="Cargando datos del equipo..." />;
+  if (loading || !equipo) return <LoadingLogo text="Cargando datos del equipo..." />;
 
   return (
     // PÁGINA CON SCROLL (2026-12-11): antes el detalle era una pantalla fija
