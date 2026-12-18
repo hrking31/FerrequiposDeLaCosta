@@ -24,6 +24,8 @@ import DatosClienteModal from "../DatosClienteModal/DatosClienteModal.jsx";
 import useSnackbar from "../../Hooks/useSnackbar";
 import AppSnackbar from "../AppSnackbar/AppSnackbar";
 
+// ⚠️ GEMELO: KioskProductCardDetail.jsx es casi una copia de este archivo (tienda ↔ kiosco).
+// Si cambias uno, revisa el otro y pásale el cambio. Diferencias a propósito: El kiosco lee el carrito desde Redux (state.cart.items); la tienda, desde localStorage.
 export default function ProductCardDetail({ product, alineacion = "center" }) {
   const dispatch = useDispatch();
   const cliente = useSelector((state) => state.cliente);

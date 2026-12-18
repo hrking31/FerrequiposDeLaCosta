@@ -4,6 +4,8 @@ import KioskCard from "../KioskCard/KioskCard.jsx";
 import CardsEsqueleto from "../CardsEsqueleto/CardsEsqueleto.jsx";
 import { buscarEnCatalogo, miniaturaDe } from "../CatalogoEquipos/catalogoEquipos";
 
+// ⚠️ GEMELO: CardsEquipos.jsx es casi una copia de este archivo (tienda ↔ kiosco).
+// Si cambias uno, revisa el otro y pásale el cambio. Diferencias a propósito: Cambia el tipo de tarjeta (KioskCard) y los enlaces del kiosco.
 export default function KioskCards() {
   const { equipos, loading } = useSelector((state) => state.equipos);
   // Lo escrito en el buscador filtra el catálogo en memoria (ver Search).

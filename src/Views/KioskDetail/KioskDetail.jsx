@@ -12,6 +12,8 @@ import KioskProductCardDetail from "../../Components/KioskProductCardDetail/Kios
 import useSnackbar from "../../Hooks/useSnackbar";
 import AppSnackbar from "../../Components/AppSnackbar/AppSnackbar";
 
+// ⚠️ GEMELO: Detail.jsx es casi una copia de este archivo (tienda ↔ kiosco).
+// Si cambias uno, revisa el otro y pásale el cambio. Diferencias a propósito: El kiosco usa KioskProductCardDetail, el botón «Ver más Equipos» en vez de ButtonContacto y «Más del catálogo» con rutaBase="/kioskdetail".
 export default function KioskDetail() {
   const { id } = useParams();
   const dispatch = useDispatch();

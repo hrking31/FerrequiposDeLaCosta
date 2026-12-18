@@ -18,7 +18,7 @@ Run from the repo root:
 - `npm run dev` — the **tienda** dev server on `localhost:5173`; `npm run dev:personal` — the **personal** app on `localhost:5174` (both can run at once). `localhost` only: since 2026-09-28 it is no longer exposed to the LAN, so phones/tablets can't load the local build. The service worker is enabled in dev via `devOptions`.
 - `npm run build` — builds both apps to `dist/tienda` and `dist/personal`; `build:tienda` / `build:personal` build one.
 - `npm run preview` / `npm run preview:personal` — serve a built app.
-- `npm run lint` — ESLint over `src` with `--max-warnings 0` (a warning fails the command). There is **no test framework** configured.
+- `npm run lint` — ESLint over `src` with `--max-warnings 0` (a warning fails the command). Tests use **Vitest** (`npm run test:run`, ~108 files / 1245 tests): `maxWorkers: 3` is set in `vite.config.js` on purpose (this PC crashes with unlimited workers) — never run the whole suite without that limit.
 - `firebase deploy` — deploys both hosting sites + functions. `--only hosting:tienda` (www, `dist/tienda`), `--only hosting:personal` (site `ferrequipos-personal`, `dist/personal`), `--only hosting` (both) or `--only functions` to scope. Deploying functions runs `npm run lint` inside `functions/` as a predeploy hook, so a lint error there blocks the deploy.
 
 Run from `functions/`:
@@ -40,7 +40,9 @@ rental company on the Colombian Caribbean coast. Code identifiers, routes, and U
 ## Architecture
 
 React 18 + Vite SPA, MUI (Emotion) for UI, Redux Toolkit for state, React Router v6, installable as a
-PWA (`vite-plugin-pwa`, `registerType: autoUpdate`). Firebase is the entire backend.
+PWA (`vite-plugin-pwa`, `registerType: "prompt"`: a new version shows an «Actualizar» notice instead of updating silently). Firebase is the entire backend.
+
+**Tienda/kiosco twins:** several kiosk files are near-copies of their tienda counterparts (`Detail`↔`KioskDetail`, `ProductCardDetail`↔`KioskProductCardDetail`, `CardEquipos`↔`KioskCard`, `CardsEquipos`↔`KioskCards`, `VistaCart`↔`KioskCart`). Each has a `⚠️ GEMELO` comment at the top. When you change one, port the change to the other (they are intentionally not merged); the notes list the deliberate differences.
 
 ### Two apps from one codebase (since 2026-11-07)
 

@@ -43,6 +43,8 @@ import { abrirWhatsapp, TELEFONO_EMPRESA } from "../../Utils/whatsapp";
 import { miniaturaDe } from "../../Components/CatalogoEquipos/catalogoEquipos";
 import FotoEntera from "../../Components/FotoEntera/FotoEntera";
 
+// ⚠️ GEMELO: KioskCart.jsx es casi una copia de este archivo (tienda ↔ kiosco).
+// Si cambias uno, revisa el otro y pásale el cambio. Diferencias a propósito: El kiosco termina en KioskGracias y vuelve a /kioskhome; la tienda abre WhatsApp.
 export default function VistaCart() {
   // reCAPTCHA se enciende ACÁ, al entrar al carrito, y no al abrir la app: es
   // lo único que lo necesita —crearCotizacion— y así no queda analizando en

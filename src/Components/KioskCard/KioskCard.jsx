@@ -10,6 +10,8 @@ import {
 import PropTypes from "prop-types";
 import FotoEntera from "../FotoEntera/FotoEntera";
 
+// ⚠️ GEMELO: CardEquipos.jsx es casi una copia de este archivo (tienda ↔ kiosco).
+// Si cambias uno, revisa el otro y pásale el cambio. Diferencias a propósito: El kiosco enlaza a /kioskdetail y la tienda a /detail.
 export default function KioskCard({ name, url, id }) {
   const theme = useTheme();
 
