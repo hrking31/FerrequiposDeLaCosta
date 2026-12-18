@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 import { auth, db, functions } from "../Components/Firebase/Firebase";
 import { doc, onSnapshot } from "firebase/firestore";
 import { httpsCallable } from "firebase/functions";
-import { onValue, ref, set } from "firebase/database";
+import { onValue, ref } from "firebase/database";
 import { database } from "../Components/Firebase/Firebase";
 import {
   signInWithEmailAndPassword,
@@ -15,7 +15,11 @@ import {
 } from "firebase/auth";
 import { setUserData, clearUserData } from "../Store/Slices/userSlice";
 import { setUsuariosConectados } from "../Store/Slices/presenciaSlice";
-import { registrarConexion } from "../Components/presenciaUsuarios/presenciaUsuarios";
+import {
+  apagarPresencia,
+  registrarConexion,
+  resumirPresencia,
+} from "../Components/presenciaUsuarios/presenciaUsuarios";
 import { authContext } from "./useAuth";
 import { anotarAparato, idDeEsteAparato, olvidarAparato } from "../Utils/aparatos";
 import {
@@ -153,12 +157,9 @@ export function AuthProvider({ children }) {
           console.error("No se pudo quitar el aparato de la lista:", error);
         }
 
-        const userRef = ref(database, `usuariosConectados/${currentUser.uid}`);
-
-        await set(userRef, {
-          online: false,
-          timestamp: Date.now(),
-        });
+        // Solo se apaga la luz de ESTE aparato: si la sesión sigue abierta en
+        // otro, la persona sigue "en línea".
+        await apagarPresencia(currentUser.uid);
       }
     } catch (error) {
       console.error("Error al marcar como offline en RTDB:", error);
@@ -218,10 +219,7 @@ export function AuthProvider({ children }) {
                 detenerPerfil();
                 detenerPresencia();
                 try {
-                  await set(ref(database, `usuariosConectados/${currentUser.uid}`), {
-                    online: false,
-                    timestamp: Date.now(),
-                  });
+                  await apagarPresencia(currentUser.uid);
                 } catch {
                   // Puede que ya no tenga permiso: no importa, igual sale.
                 }
@@ -305,7 +303,8 @@ export function AuthProvider({ children }) {
 
     const unsubscribe = onValue(usuariosRef, (snapshot) => {
       if (snapshot.exists()) {
-        dispatch(setUsuariosConectados(snapshot.val()));
+        // Cada aparato tiene su luz: se juntan en una sola por persona.
+        dispatch(setUsuariosConectados(resumirPresencia(snapshot.val())));
       } else {
         dispatch(setUsuariosConectados({}));
       }

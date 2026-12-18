@@ -34,7 +34,6 @@ import { leerTotalesPanel } from "./totalesPanelDb";
 import { contarCotizacionesDelMes, contarCuentasCobroDelMes } from "./documentosDelMesDb";
 import HeaderUsuarioConModal from "../../Components/HeaderUsuario/HeaderUsuario";
 import BotonModo from "../../Components/BotonModo/BotonModo";
-import BotonAvisos from "../../Components/Avisos/BotonAvisos";
 import { formatearMoneda } from "../../Utils/formato";
 
 // En la pantalla de pie, los KPI de la fila de arriba, en este orden: los de
@@ -436,14 +435,13 @@ export default function AdminForms() {
             sinIrAlMenu
             // Solo acá el carné es la salida: "Terminar turno".
             conSalida
+            // Y la campana de las notificaciones va pegada a la foto.
+            conNotificaciones
             // También con el celular acostado, aunque pase de 915px.
             compacto={isFullScreen}
             accionCompacta={<BotonModo color="inherit" />}
             acciones={
-              <>
-                <BotonModo />
-                <BotonAvisos />
-              </>
+              <BotonModo />
             }
           />
         </Box>
@@ -618,33 +616,8 @@ export default function AdminForms() {
         </Box>
       )}
 
-      {isFullScreen && (
-        // EL MISMO PIE QUE LAS OTRAS DOCE VISTAS: 12px por lado. Acá tenía 32
-        // arriba, y con el celular acostado esa diferencia contra los 12 del
-        // encabezado se notaba el doble.
-        //
-        // Solo el aire de arriba: el de abajo lo pone la franja. Y si no hay
-        // botón —con los avisos ya activados, BotonAvisos no dibuja nada— el
-        // pie no ocupa nada: quedaba un hueco de 24px entre los botones y la
-        // franja. El aviso de "quedó activado" no se ve afectado: va flotando.
-        <Box
-          sx={{
-            px: 1.5,
-            pt: 1.5,
-            flexShrink: 0,
-            "&:not(:has(.MuiButton-root))": { pt: 0 },
-          }}
-        >
-          {/* En celular el botón de avisos va acá abajo: arriba no hay lugar y
-              es justamente donde más se usa, porque el aviso llega al
-              teléfono. Sin grilla: aun sin botón, sus casillas dejaban su
-              relleno. */}
-          <Box sx={{ width: { xs: "100%", sm: "42%" }, mx: "auto" }}>
-            <BotonAvisos variante="boton" />
-          </Box>
-        </Box>
-      )}
-
+      {/* El botón de avisos ya no va en el pie: las notificaciones son ahora
+          la campana pegada a la foto del encabezado (2026-12-18). */}
       {isFullScreen && !acostado && <Box sx={{ flexShrink: 0, mt: 1.5 }}>{franja}</Box>}
 
       {/* EL CATÁLOGO, más ancho y de alto fijo (pedido del dueño,

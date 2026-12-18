@@ -34,10 +34,11 @@ import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import useSnackbar from "../../Hooks/useSnackbar";
 import AppSnackbar from "../AppSnackbar/AppSnackbar";
 import LogoCarne from "./LogoCarne";
+import CampanaNotificaciones from "../Avisos/CampanaNotificaciones";
 import PuertaCarne from "../PuertaCarne/PuertaCarne";
 import Despedida from "../PuertaCarne/Despedida";
 
-export default function HeaderUsuario({ name, photoURL, role, genero, vista, cotId, icono, descripcion, compacto, conLogo, acciones, accionCompacta, sinIrAlMenu, conSalida }) {
+export default function HeaderUsuario({ name, photoURL, role, genero, vista, cotId, icono, descripcion, compacto, conLogo, acciones, accionCompacta, sinIrAlMenu, conSalida, conNotificaciones }) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -240,6 +241,11 @@ export default function HeaderUsuario({ name, photoURL, role, genero, vista, cot
             >
               <PhotoCameraIcon fontSize="small" />
             </Box>
+
+            {/* La campana de las notificaciones, pegada a la foto (solo en el
+                menú). Tocar la foto cambia la foto; tocar la campana, las
+                notificaciones. */}
+            {conNotificaciones && <CampanaNotificaciones borde="custom.accent" />}
           </Box>
 
           {/* DOS RENGLONES, no tres. El alto de este encabezado no lo fijaba
@@ -426,6 +432,8 @@ export default function HeaderUsuario({ name, photoURL, role, genero, vista, cot
                 >
                   <PhotoCameraIcon fontSize="small" />
                 </Box>
+
+                {conNotificaciones && <CampanaNotificaciones borde="background.paper" />}
               </Box>
 
               <Box sx={{ minWidth: 0 }}>
@@ -675,4 +683,6 @@ HeaderUsuario.propTypes = {
   sinIrAlMenu: PropTypes.bool,
   // Solo en el menú: el carné es la salida ("Terminar turno").
   conSalida: PropTypes.bool,
+  // Con la campana de las notificaciones pegada a la foto (solo en el menú).
+  conNotificaciones: PropTypes.bool,
 };

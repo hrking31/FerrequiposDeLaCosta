@@ -294,7 +294,6 @@ export default function VistaUsuarios() {
       <FichaUsuario
         usuario={usuario}
         conexion={estadoConexion(presencia[usuario.id], usuario.genero)}
-        esTu={usuario.id === miUid}
         onEditar={abrirEditor}
         onEliminar={() => setVerEliminar(true)}
         {...sesiones}

@@ -60,6 +60,8 @@ vi.mock("firebase/database", () => ({
 
 vi.mock("../Components/presenciaUsuarios/presenciaUsuarios", () => ({
   registrarConexion: () => () => {},
+  apagarPresencia: vi.fn(() => Promise.resolve()),
+  resumirPresencia: (datos) => datos,
 }));
 
 // Los dos pasos tienen su propia prueba (Utils/dosPasos.test.js).

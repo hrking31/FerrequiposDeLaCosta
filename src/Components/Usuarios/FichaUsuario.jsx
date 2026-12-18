@@ -52,7 +52,6 @@ const GENEROS = { femenino: "Femenino", masculino: "Masculino" };
 export default function FichaUsuario({
   usuario,
   conexion,
-  esTu = false,
   onEditar,
   onEliminar,
   onCerrarSesionAparato,
@@ -139,11 +138,6 @@ export default function FichaUsuario({
         sx={{ mt: 1.5, fontWeight: 800, color: acento, lineHeight: 1.2, overflowWrap: "anywhere" }}
       >
         {nombre}
-        {esTu && (
-          <Typography component="span" variant="body2" color="text.secondary" sx={{ display: "block", fontWeight: 600 }}>
-            (tú)
-          </Typography>
-        )}
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mt: -0.5, overflowWrap: "anywhere" }}>
         {usuario.email}
@@ -166,7 +160,6 @@ export default function FichaUsuario({
       <Box sx={{ minWidth: 0, display: "flex", flexDirection: "column", gap: 0.5 }}>
         <Typography sx={{ fontFamily: '"Montserrat", sans-serif', fontWeight: 800, fontSize: "1.2rem", color: acento, lineHeight: 1.2 }}>
           {nombre}
-          {esTu && " (tú)"}
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
           {usuario.email}
@@ -335,7 +328,6 @@ FichaUsuario.propTypes = {
   }).isRequired,
   // Lo que da estadoConexion (ver usuarios.js).
   conexion: PropTypes.shape({ enLinea: PropTypes.bool, largo: PropTypes.string }).isRequired,
-  esTu: PropTypes.bool,
   onEditar: PropTypes.func.isRequired,
   onEliminar: PropTypes.func.isRequired,
   onCerrarSesionAparato: PropTypes.func.isRequired,
