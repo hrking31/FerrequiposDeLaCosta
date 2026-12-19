@@ -54,6 +54,11 @@ const textoDelEstado = (estado, palabras) =>
     revisando: "Revisando el estado de tus notificaciones…",
   })[estado];
 
+// Los diálogos viven DENTRO del recuadro de la foto, y en React un toque en
+// un diálogo "sube" también a quien lo contiene (aunque se dibuje aparte).
+// Sin esto, cada toque aquí abría además el diálogo de la foto.
+const noSubir = (evento) => evento.stopPropagation();
+
 /**
  * La campana de las notificaciones, pegada a la esquina de la foto del
  * encabezado. Siempre se ve (salvo donde no puede funcionar, como Safari sin
@@ -164,6 +169,7 @@ export default function CampanaNotificaciones({ borde = "background.paper" }) {
       <Dialog
         open={dialogo === "principal"}
         onClose={() => setDialogo(null)}
+        onClick={noSubir}
         fullWidth
         maxWidth="xs"
       >
@@ -217,6 +223,7 @@ export default function CampanaNotificaciones({ borde = "background.paper" }) {
       <Dialog
         open={dialogo === "activar" || dialogo === "desactivar"}
         onClose={() => !trabajando && setDialogo(null)}
+        onClick={noSubir}
         fullWidth
         maxWidth="xs"
       >
